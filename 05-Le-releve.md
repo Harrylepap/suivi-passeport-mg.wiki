@@ -12,6 +12,7 @@
 6. alerte les personnes dont un numéro suivi vient de paraître ;
 7. relit les affiches dont la lecture avait échoué ;
 8. demande au Worker d'effacer les personnes inactives depuis 12 mois.
+9. envoie à l'administrateur un bilan : les nouvelles affiches, ou « aucune nouvelle affiche » avec la date de la dernière publication. Ce bilan sert aussi de témoin : son absence signale un relevé qui n'a pas tourné.
 
 ## Lire le site
 
