@@ -26,6 +26,8 @@ worker/test/                         tests unitaires, d'intégration et d'API du
 worker/wrangler.toml                 configuration du Worker
 analytics/requetes.sql               requêtes d'analyse d'usage
 assets/                              bannière, diagrammes de séquence, captures de tests
+outils/visuels.py                    génère la bannière et les diagrammes de séquence
+outils/captures.py                   lance les quatre niveaux de tests et en tire les captures
 docs/registre-des-traitements.md     registre RGPD
 .github/workflows/check.yml          relevé planifié
 .github/workflows/ci.yml             tests, release et déploiement
