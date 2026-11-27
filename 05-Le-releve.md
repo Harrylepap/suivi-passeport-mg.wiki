@@ -25,14 +25,14 @@ Chaque passage fait une seule requête de liste. Une affiche est téléchargée 
 
 ## La planification
 
-Le relevé tourne à 11 h et à 19 h, heure de Paris. Il a d'abord été planifié par GitHub Actions, qui ne garantit aucune heure : mesuré sur trois jours, il l'a lancé avec 7 à 9 heures de retard.
+Le relevé tourne à 10 h et à 19 h, heure de Paris. Il a d'abord été planifié par GitHub Actions, qui ne garantit aucune heure : mesuré sur trois jours, il l'a lancé avec 7 à 9 heures de retard.
 
 Le réveil est désormais confié au Worker :
 
 | Élément | Rôle |
 |---|---|
-| Tâche planifiée Cloudflare, à 9 h, 10 h, 17 h et 18 h UTC | Ponctuelle à la minute près |
-| Garde dans le Worker | Ne retient que les créneaux qui tombent à 11 h ou 19 h à Paris, été comme hiver |
+| Tâche planifiée Cloudflare, à 8 h, 9 h, 17 h et 18 h UTC | Ponctuelle à la minute près |
+| Garde dans le Worker | Ne retient que les créneaux qui tombent à 10 h ou 19 h à Paris, été comme hiver |
 | Appel à l'API GitHub `workflow_dispatch` | Lance le workflow `check.yml` sur `main` |
 | Jeton `GITHUB_DISPATCH_TOKEN` | Limité à ce dépôt et au seul droit « Actions : écriture » |
 | Alerte Telegram | Prévient l'administrateur si GitHub refuse le lancement |

@@ -37,7 +37,7 @@ Il est bénévole, gratuit et indépendant de l'Ambassade. Les [listes officiell
 - **Une annonce par jour de publication** : la liste des affiches parues ce jour-là, avec leur nombre de numéros, et le rappel de la publication précédente.
 - **Une alerte personnelle** quand un numéro que vous suivez apparaît, avec l'affiche qui le contient.
 
-Le bot vérifie le site à 11 h et à 19 h, heure de Paris. Une liste publiée à 14 h vous est donc signalée vers 19 h.
+Le bot vérifie le site à 10 h et à 19 h, heure de Paris. Une liste publiée à 14 h vous est donc signalée vers 19 h.
 
 ## Questions fréquentes
 

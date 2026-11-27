@@ -21,7 +21,8 @@ flowchart LR
     TG -->|webhook signé| W[Cloudflare Worker]
     W <--> KV[(Workers KV)]
     W <--> D1[(D1 SQLite)]
-    S[Site de l'Ambassade] -->|1 requête, 11 h et 19 h| R[GitHub Actions : relevé]
+    W -.->|tâche planifiée, 10 h et 19 h| R
+    S[Site de l'Ambassade] -->|1 requête| R[GitHub Actions : relevé]
     R -->|base des numéros| W
     R -->|annonces, alertes| TG
     R -->|annonces.json| G[(Dépôt Git)]

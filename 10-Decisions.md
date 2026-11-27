@@ -22,13 +22,13 @@ Chaque décision suit la même forme : le contexte, le choix, et ce qu'on a acce
 
 **Contexte.** L'Ambassade publie quelques fois par semaine, souvent en fin d'après-midi.
 
-**Choix.** 11 h et 19 h, heure de Paris.
+**Choix.** 10 h et 19 h, heure de Paris.
 
-**Accepté.** Une liste peut être signalée jusqu'à huit heures après sa publication. En échange, le site de l'Ambassade n'est sollicité que deux fois par jour.
+**Accepté.** Une liste attend le relevé suivant : quelques heures en journée, une quinzaine d'heures si elle paraît en soirée. En échange, le site de l'Ambassade n'est sollicité que deux fois par jour.
 
 ## Réveil par Cloudflare, relevé sur GitHub
 
-**Contexte.** Planifié par GitHub Actions, le relevé de 11 h et 19 h est parti avec 7 à 9 heures de retard trois jours de suite.
+**Contexte.** Planifié par GitHub Actions, le relevé est parti avec 7 à 9 heures de retard trois jours de suite.
 
 **Choix.** Une tâche planifiée du Worker, ponctuelle, lance le workflow GitHub par son API. Le relevé reste sur GitHub, où Tesseract est disponible.
 
