@@ -40,7 +40,7 @@ Tout est figé : versions Python dans `requirements.txt` et `requirements-dev.tx
 | Fichier | Rôle |
 |---|---|
 | `ci.yml` | Tests, release et déploiement |
-| `check.yml` | Relevé de 11 h et 19 h |
+| `check.yml` | Relevé, lancé à 11 h et 19 h par la tâche planifiée du Worker, ou à la main |
 | `sauvegarde.yml` | Sauvegarde chiffrée du dimanche |
 | `branche-cible.yml` | Refus des demandes de fusion vers `main` qui ne viennent pas de `develop` |
 

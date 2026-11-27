@@ -84,6 +84,8 @@ python check.py --setup
 | `SAUVEGARDE_PHRASE` | Secret | Phrase secrète de chiffrement des sauvegardes |
 | `CONTACT` | Variable | Pseudo Telegram affiché par `/confidentialite` pour les demandes RGPD |
 
+Enfin, un jeton GitHub à fins précises, limité au dépôt et à la permission « Actions » en écriture, à enregistrer dans le Worker : `npx wrangler secret put GITHUB_DISPATCH_TOKEN`. C'est lui qui permet à la tâche planifiée de lancer le relevé.
+
 Le relevé, la sauvegarde et le pipeline démarrent ensuite seuls. Le relevé peut aussi se lancer à la main depuis l'onglet Actions.
 
 ## Développer en local

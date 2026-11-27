@@ -13,7 +13,7 @@
 7. relit les affiches dont la lecture avait échoué ;
 8. demande au Worker d'effacer les personnes inactives depuis 12 mois.
 9. vérifie que le Worker répond et que Telegram lui transmet bien les messages ;
-10. envoie à l'administrateur un bilan : les nouvelles affiches, ou « aucune nouvelle affiche » avec la date de la dernière publication, puis l'état du bot. Ce bilan sert aussi de témoin : son absence signale un relevé qui n'a pas tourné.
+10. envoie à l'administrateur un bilan : les nouvelles affiches, ou « aucune nouvelle affiche » avec la date de la dernière publication, puis l'état du bot. Le bilan arrive sans sonnerie quand tout va bien, avec sonnerie dès qu'une anomalie est relevée. Son absence signale un relevé qui n'a pas tourné.
 
 ## Lire le site
 
@@ -25,14 +25,19 @@ Chaque passage fait une seule requête de liste. Une affiche est téléchargée 
 
 ## La planification
 
-Le relevé tourne à 11 h et à 19 h, heure de Paris. GitHub Actions ne connaît que l'heure UTC et ne garantit pas l'heure d'exécution : un passage prévu à 18 h UTC a déjà été lancé à 1 h 54. Le workflow est donc construit pour tolérer ces écarts :
+Le relevé tourne à 11 h et à 19 h, heure de Paris. Il a d'abord été planifié par GitHub Actions, qui ne garantit aucune heure : mesuré sur trois jours, il l'a lancé avec 7 à 9 heures de retard.
 
-| Mesure | Raison |
+Le réveil est désormais confié au Worker :
+
+| Élément | Rôle |
 |---|---|
-| Quatre créneaux UTC : 9 h, 10 h, 17 h, 18 h | Couvrir l'heure d'hiver et l'heure d'été |
-| Déclenchement à 7 minutes après l'heure | Éviter l'heure pile, où la plateforme est saturée |
-| Garde fondée sur le créneau prévu | Un passage en retard s'exécute quand même, et seuls les créneaux qui tombent à 11 h ou 19 h à Paris passent |
-| Rattrapage naturel | Un passage manqué n'a pas de conséquence : le suivant traite toutes les affiches parues entre-temps |
+| Tâche planifiée Cloudflare, à 9 h, 10 h, 17 h et 18 h UTC | Ponctuelle à la minute près |
+| Garde dans le Worker | Ne retient que les créneaux qui tombent à 11 h ou 19 h à Paris, été comme hiver |
+| Appel à l'API GitHub `workflow_dispatch` | Lance le workflow `check.yml` sur `main` |
+| Jeton `GITHUB_DISPATCH_TOKEN` | Limité à ce dépôt et au seul droit « Actions : écriture » |
+| Alerte Telegram | Prévient l'administrateur si GitHub refuse le lancement |
+
+Un relevé manqué reste sans conséquence : le suivant traite toutes les affiches parues entre-temps.
 
 ## L'annonce aux abonnés
 

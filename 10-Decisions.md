@@ -26,6 +26,14 @@ Chaque décision suit la même forme : le contexte, le choix, et ce qu'on a acce
 
 **Accepté.** Une liste peut être signalée jusqu'à huit heures après sa publication. En échange, le site de l'Ambassade n'est sollicité que deux fois par jour.
 
+## Réveil par Cloudflare, relevé sur GitHub
+
+**Contexte.** Planifié par GitHub Actions, le relevé de 11 h et 19 h est parti avec 7 à 9 heures de retard trois jours de suite.
+
+**Choix.** Une tâche planifiée du Worker, ponctuelle, lance le workflow GitHub par son API. Le relevé reste sur GitHub, où Tesseract est disponible.
+
+**Accepté.** Un jeton GitHub à renouveler chaque année, et une brique de plus dans la chaîne. Le relevé aurait pu migrer entièrement chez Cloudflare, mais Tesseract n'y tourne pas.
+
 ## Vote sur six lectures plutôt qu'une lecture unique
 
 **Contexte.** Une seule lecture Tesseract produisait 232 numéros aberrants sur l'historique.
