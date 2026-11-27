@@ -8,6 +8,7 @@
 | Prénom, nom et pseudonyme publics | Analyse d'usage | D1 |
 | Langue de l'application | Analyse d'usage | D1 |
 | Numéros suivis | Prévenir de leur publication | KV |
+| Rappel de retrait | Rappeler d'aller retirer le passeport, quatorze jours après la publication | KV, effacé à l'envoi |
 | Numéros recherchés, date et résultat | Analyse d'usage | D1 |
 
 Ni numéro de téléphone, ni localisation, ni texte libre des messages. Telegram ne transmet d'ailleurs jamais le numéro de téléphone à un bot.

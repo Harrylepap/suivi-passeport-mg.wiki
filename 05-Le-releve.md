@@ -9,7 +9,7 @@
 3. télécharge et lit chaque nouvelle affiche ;
 4. enregistre la base et la publie au Worker ;
 5. annonce la publication aux abonnés, un message par jour de publication ;
-6. alerte les personnes dont un numéro suivi vient de paraître ;
+6. alerte les personnes dont un numéro suivi vient de paraître, et demande au Worker de leur envoyer un rappel deux semaines plus tard ;
 7. relit les affiches dont la lecture avait échoué ;
 8. demande au Worker d'effacer les personnes inactives depuis 12 mois.
 9. vérifie que le Worker répond et que Telegram lui transmet bien les messages ;
@@ -38,6 +38,19 @@ Le réveil est désormais confié au Worker :
 | Alerte Telegram | Prévient l'administrateur si GitHub refuse le lancement |
 
 Un relevé manqué reste sans conséquence : le suivant traite toutes les affiches parues entre-temps.
+
+## Le code
+
+| Module | Rôle |
+|---|---|
+| `check.py` | Point d'entrée : enchaîne les étapes du relevé |
+| `releve/config.py` | Réglages, surchargeables par variables d'environnement |
+| `releve/reseau.py` | HTTP, API Telegram, routes d'administration du Worker |
+| `releve/site.py` | Lecture du site, base locale `annonces.json` |
+| `releve/lecture.py` | Prétraitement des images, OCR et vote |
+| `releve/publication.py` | Titres, dates, regroupement par jour, texte des annonces |
+| `releve/diffusion.py` | Annonces, alertes de suivi, rappels |
+| `releve/bilan.py` | Contrôle de lecture, état du bot, bilan à l'administrateur |
 
 ## L'annonce aux abonnés
 

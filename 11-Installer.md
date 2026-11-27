@@ -11,7 +11,8 @@ Cette page explique comment faire tourner sa propre instance du service, par exe
 ## Structure du dépôt
 
 ```
-check.py                             relevé, lecture des affiches, diffusion
+check.py                             point d'entrée du relevé
+releve/                              relevé : site, lecture des affiches, diffusion, bilan
 annonces.json                        base des affiches et des numéros lus
 requirements.txt                     dépendances Python, versions figées
 requirements-dev.txt                 dépendances de test : behave, coverage

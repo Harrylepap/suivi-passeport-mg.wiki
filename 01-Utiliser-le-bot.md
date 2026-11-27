@@ -36,6 +36,7 @@ Il est bénévole, gratuit et indépendant de l'Ambassade. Les [listes officiell
 
 - **Une annonce par jour de publication** : la liste des affiches parues ce jour-là, avec leur nombre de numéros, et le rappel de la publication précédente.
 - **Une alerte personnelle** quand un numéro que vous suivez apparaît, avec l'affiche qui le contient.
+- **Un rappel deux semaines plus tard**, pour penser à retirer votre passeport, avec les horaires de retrait.
 
 Le bot vérifie le site à 10 h et à 19 h, heure de Paris. Une liste publiée à 14 h vous est donc signalée vers 19 h.
 
@@ -43,6 +44,9 @@ Le bot vérifie le site à 10 h et à 19 h, heure de Paris. Une liste publiée �
 
 **Le bot dit que mon numéro n'est pas publié, mais je le vois sur le site.**
 La lecture des images est automatique et peut, rarement, manquer un numéro. Fiez-vous à l'affiche officielle, et signalez le cas : c'est ainsi que la lecture s'améliore.
+
+**Le bot me demande de patienter.**
+Au-delà de trente recherches en une heure, le bot fait une pause pour se protéger des abus. Les commandes restent disponibles.
 
 **Combien de numéros puis-je suivre ?**
 Cinq. Retirez-en un avec `/suivis` pour en ajouter un autre.
