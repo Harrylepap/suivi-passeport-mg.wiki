@@ -19,6 +19,8 @@
 
 La page des annonces est vide en HTML : le tableau est chargé ensuite par un appel `POST` à `liste_quittance`, qui renvoie du JSON. Le site ajoute devant ce JSON des avertissements PHP en HTML ; le relevé les ignore et lit à partir de `{"draw"`. Si la réponse ne contient plus de JSON ou plus aucune affiche, le relevé échoue bruyamment plutôt que de conclure qu'il n'y a rien de nouveau.
 
+Une panne du site est traitée à part. Si le site ne répond pas du tout (nom introuvable, connexion refusée ou expirée, serveur indisponible), le relevé s'arrête proprement, note l'heure du début de la panne dans `annonces.json` et prévient l'administrateur : sans sonnerie le premier jour, avec sonnerie au-delà. Au retour du site, le bilan l'annonce et donne la durée de la panne. Toute autre erreur fait échouer le relevé et déclenche l'alerte habituelle.
+
 ## Respecter le site source
 
 Chaque passage fait une seule requête de liste. Une affiche est téléchargée au plus deux fois dans toute sa vie : par le relevé pour la lire, puis par le Worker au premier affichage. Les 136 affiches historiques ont été indexées une seule fois et ne sont plus jamais redemandées.

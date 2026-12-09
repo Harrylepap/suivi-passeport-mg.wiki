@@ -6,10 +6,10 @@ La stratégie est celle de l'[engineering playbook](https://github.com/Harrylepa
 
 | Niveau | La question | Ce qu'il touche | Où | Tests |
 |---|---|---|---|---|
-| Unitaire `*Test` | Cette règle de gestion est-elle juste ? | Une fonction, sans réseau ni base | `tests/unitaires/`, `worker/test/unitaire/` | 31 |
-| Intégration `*IT` | Ce composant parle-t-il correctement à ses dépendances ? | Tesseract réel et site simulé ; Worker et base D1 locale | `tests/integration/`, `worker/test/integration/` | 9 |
+| Unitaire `*Test` | Cette règle de gestion est-elle juste ? | Une fonction, sans réseau ni base | `tests/unitaires/`, `worker/test/unitaire/` | 35 |
+| Intégration `*IT` | Ce composant parle-t-il correctement à ses dépendances ? | Tesseract réel et site simulé ; Worker et base D1 locale | `tests/integration/`, `worker/test/integration/` | 11 |
 | API `*ApiScenario` | Le contrat tient-il, vu de l'extérieur ? | Le Worker démarré, appelé comme Telegram | `worker/test/api/` | 19 |
-| Bout en bout | Le parcours utilisateur fonctionne-t-il ? | Relevé, lecture des affiches et Worker réels | `features/` | 5 scénarios |
+| Bout en bout | Le parcours utilisateur fonctionne-t-il ? | Relevé, lecture des affiches et Worker réels | `features/` | 6 scénarios |
 
 ## Les partenaires simulés
 
